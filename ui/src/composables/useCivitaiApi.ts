@@ -16,7 +16,7 @@ export function parseImageId(input: string): string {
   if (/^\d+$/.test(trimmed)) {
     return trimmed
   }
-  const match = trimmed.match(/civitai\.com\/images\/(\d+)/)
+  const match = trimmed.match(/civitai\.(?:com|red)\/images\/(\d+)/)
   if (match) {
     return match[1]
   }

@@ -47,8 +47,8 @@ def parse_image_id(url_or_id: str) -> int:
     if url_or_id.isdigit():
         return int(url_or_id)
 
-    # Try URL pattern: https://civitai.com/images/123456
-    match = re.search(r"civitai\.com/images/(\d+)", url_or_id)
+    # Try URL pattern: https://civitai.com/images/123456 or https://civitai.red/images/123456
+    match = re.search(r"civitai\.(?:com|red)/images/(\d+)", url_or_id)
     if match:
         return int(match.group(1))
 
